@@ -19,8 +19,8 @@ spec:
     spec:
       containers:
       - name: nginx
-        image: portfolio-nginx:v1 # Image personnalisée contenant le portfolio
-        imagePullPolicy: IfNotPresent
+        image: portfolio-nginx:v2 # Image v2 locale contenant le portfolio
+        imagePullPolicy: Never
         ports:
         - containerPort: 80
           name: http
