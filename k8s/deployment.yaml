@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: nginx
-        image: nginx:alpine # Utilisez 'portfolio-nginx:v1' après importation dans K3s ou votre image Docker Hub
+        image: portfolio-nginx:v1 # Image personnalisée contenant le portfolio
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 80
