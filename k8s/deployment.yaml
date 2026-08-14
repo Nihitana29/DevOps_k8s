@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-portfolio
+  namespace: default
+  labels:
+    app: nginx-portfolio
+    tier: frontend
+spec:
+  replicas: 4 # 4 répliques Nginx pour la haute disponibilité
+  selector:
+    matchLabels:
+      app: nginx-portfolio
+  template:
+    metadata:
+      labels:
+        app: nginx-portfolio
+        tier: frontend
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:alpine # Utilisez 'portfolio-nginx:v1' après importation dans K3s ou votre image Docker Hub
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          name: http
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "250m"
+            memory: "128Mi"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 2
+          periodSeconds: 5

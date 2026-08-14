@@ -1,0 +1,13 @@
+# Archives Docker & fichiers temporaires
+*.tar
+portfolio-nginx.tar
+
+# Certificats SSL & Clés privées
+*.key
+*.crt
+tls.key
+tls.crt
+
+# Fichiers d'environnement & OS
+.DS_Store
+.env
